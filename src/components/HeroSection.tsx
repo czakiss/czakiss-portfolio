@@ -1,104 +1,153 @@
-import { motion } from "framer-motion";
-import { Mail, Phone, Linkedin, ChevronDown } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, Mail, Phone, Linkedin } from "lucide-react";
+import { useRef } from "react";
 
 const HeroSection = () => {
-  return (
-    <section className="min-h-screen flex flex-col justify-center relative overflow-hidden">
-      {/* Background gradient effects */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
-      </div>
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"],
+  });
 
-      <div className="section-container relative z-10">
+  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
+  const letterVariants = {
+    hidden: { y: 100, opacity: 0 },
+    visible: (i: number) => ({
+      y: 0,
+      opacity: 1,
+      transition: {
+        delay: i * 0.05,
+        duration: 0.8,
+        ease: [0.2, 0.65, 0.3, 0.9] as const,
+      },
+    }),
+  };
+
+  const firstName = "KAMIL";
+  const lastName = "RĘKAS";
+
+  return (
+    <section 
+      ref={containerRef}
+      className="min-h-screen flex flex-col justify-center relative overflow-hidden pt-20"
+    >
+      <motion.div style={{ y, opacity }} className="section-container relative z-10">
+        {/* Role badge */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mb-8"
+        >
+          <span className="inline-block px-4 py-2 border border-border rounded-full text-sm text-muted-foreground font-mono tracking-wider">
+            FULLSTACK DEVELOPER
+          </span>
+        </motion.div>
+
+        {/* Name - split text animation */}
+        <div className="overflow-hidden mb-4">
+          <div className="flex">
+            {firstName.split("").map((letter, i) => (
+              <motion.span
+                key={`first-${i}`}
+                custom={i}
+                initial="hidden"
+                animate="visible"
+                variants={letterVariants}
+                className="text-6xl md:text-8xl lg:text-[10rem] font-bold tracking-tighter leading-none"
+              >
+                {letter}
+              </motion.span>
+            ))}
+          </div>
+        </div>
+        
+        <div className="overflow-hidden mb-8">
+          <div className="flex">
+            {lastName.split("").map((letter, i) => (
+              <motion.span
+                key={`last-${i}`}
+                custom={i + firstName.length}
+                initial="hidden"
+                animate="visible"
+                variants={letterVariants}
+                className="text-6xl md:text-8xl lg:text-[10rem] font-bold tracking-tighter leading-none text-muted-foreground"
+              >
+                {letter}
+              </motion.span>
+            ))}
+          </div>
+        </div>
+
+        {/* Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1 }}
+          className="max-w-xl text-muted-foreground text-lg md:text-xl leading-relaxed mb-12"
+        >
+          Specjalizuję się w <span className="text-foreground">React</span> i{" "}
+          <span className="text-foreground">Node.js</span>. Tworzę nowoczesne aplikacje 
+          webowe z dbałością o każdy detal.
+        </motion.p>
+
+        {/* Contact links */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="space-y-6"
+          transition={{ duration: 0.8, delay: 1.2 }}
+          className="flex flex-wrap gap-6"
         >
-          {/* Pre-title */}
-          <motion.p 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-            className="font-mono text-primary text-sm tracking-wider"
+          <a
+            href="mailto:zekse00@gmail.com"
+            className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
           >
-            &lt;Fullstack Developer /&gt;
-          </motion.p>
-
-          {/* Name */}
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight"
+            <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:border-foreground transition-all">
+              <Mail className="w-4 h-4 group-hover:text-background transition-colors" />
+            </span>
+            <span className="text-sm font-mono">zekse00@gmail.com</span>
+          </a>
+          
+          <a
+            href="tel:+48792706200"
+            className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
           >
-            <span className="text-foreground">Kamil</span>
-            <br />
-            <span className="text-gradient">Rękas</span>
-          </motion.h1>
-
-          {/* Description */}
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="max-w-xl text-muted-foreground text-lg leading-relaxed"
+            <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:border-foreground transition-all">
+              <Phone className="w-4 h-4 group-hover:text-background transition-colors" />
+            </span>
+            <span className="text-sm font-mono">+48 792 706 200</span>
+          </a>
+          
+          <a
+            href="https://linkedin.com/in/rekaskamil"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
           >
-            Doświadczony Fullstack Developer specjalizujący się w 
-            <span className="text-foreground font-medium"> React </span> 
-            i 
-            <span className="text-foreground font-medium"> Node.js</span>. 
-            Tworzę nowoczesne aplikacje webowe, dbając o wysoką jakość kodu i innowacyjne rozwiązania.
-          </motion.p>
-
-          {/* Contact links */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.6 }}
-            className="flex flex-wrap gap-4 pt-4"
-          >
-            <a 
-              href="tel:+48792706200" 
-              className="flex items-center gap-2 px-4 py-2 rounded-lg glass text-sm text-muted-foreground hover:text-primary transition-colors group"
-            >
-              <Phone className="w-4 h-4 group-hover:text-primary transition-colors" />
-              <span>+48 792 706 200</span>
-            </a>
-            <a 
-              href="mailto:zekse00@gmail.com" 
-              className="flex items-center gap-2 px-4 py-2 rounded-lg glass text-sm text-muted-foreground hover:text-primary transition-colors group"
-            >
-              <Mail className="w-4 h-4 group-hover:text-primary transition-colors" />
-              <span>zekse00@gmail.com</span>
-            </a>
-            <a 
-              href="https://linkedin.com/in/rekaskamil" 
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg glass text-sm text-muted-foreground hover:text-primary transition-colors group"
-            >
-              <Linkedin className="w-4 h-4 group-hover:text-primary transition-colors" />
-              <span>linkedin.com/in/rekaskamil</span>
-            </a>
-          </motion.div>
+            <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:border-foreground transition-all">
+              <Linkedin className="w-4 h-4 group-hover:text-background transition-colors" />
+            </span>
+            <span className="text-sm font-mono">LinkedIn</span>
+          </a>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Scroll indicator */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        transition={{ delay: 1.5, duration: 0.8 }}
+        className="absolute bottom-12 left-1/2 -translate-x-1/2"
       >
         <motion.div
-          animate={{ y: [0, 8, 0] }}
+          animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="flex flex-col items-center gap-2 text-muted-foreground"
         >
-          <ChevronDown className="w-6 h-6 text-muted-foreground" />
+          <span className="text-xs font-mono tracking-widest">SCROLL</span>
+          <ArrowDown className="w-4 h-4" />
         </motion.div>
       </motion.div>
     </section>
