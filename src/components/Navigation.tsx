@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { label: "Doświadczenie", href: "#experience" },
@@ -63,6 +64,7 @@ const Navigation = () => {
                 {link.label}
               </motion.button>
             ))}
+            <ThemeToggle />
           </div>
 
           {/* CTA button */}
@@ -135,12 +137,20 @@ const Navigation = () => {
                   {link.label}
                 </motion.button>
               ))}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="mt-4"
+              >
+                <ThemeToggle />
+              </motion.div>
               <motion.a
                 href="mailto:zekse00@gmail.com"
                 className="mt-8 px-8 py-4 rounded-full border border-foreground text-lg font-medium"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
+                transition={{ delay: 0.6 }}
               >
                 Napisz do mnie
               </motion.a>
