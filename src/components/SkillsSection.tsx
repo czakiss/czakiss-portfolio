@@ -1,126 +1,149 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 interface SkillCategory {
   name: string;
-  icon: string;
   skills: string[];
 }
 
 const skillCategories: SkillCategory[] = [
   {
-    name: "JavaScript",
-    icon: "⚡",
-    skills: ["React", "Next.js", "Redux", "React Query", "Node.js", "Jest", "React Testing Library", "Cypress", "Framer Motion", "GSAP", "OpenLayers"],
+    name: "Frontend",
+    skills: ["React", "Next.js", "Redux", "React Query", "Framer Motion", "GSAP", "OpenLayers"],
   },
   {
-    name: "CSS3 & Styling",
-    icon: "🎨",
-    skills: ["Sass", "Less", "MUI", "Tailwind", "NextUI", "Bootstrap"],
+    name: "Styling",
+    skills: ["Tailwind", "Sass", "Less", "MUI", "NextUI", "Bootstrap"],
   },
   {
-    name: "UI & Graphic Design",
-    icon: "✏️",
-    skills: ["Figma", "Photoshop", "Adobe XD", "Illustrator", "After Effects"],
+    name: "Backend",
+    skills: ["Node.js", "Spring Boot", "Hibernate", "REST API", "GraphQL"],
   },
   {
-    name: "Bazy danych",
-    icon: "🗄️",
-    skills: ["MySQL", "PostgreSQL", "MS SQL", "SQLite", "MongoDB"],
+    name: "Testing",
+    skills: ["Jest", "React Testing Library", "Cypress"],
   },
   {
-    name: "Java",
-    icon: "☕",
-    skills: ["Spring Boot", "Hibernate"],
+    name: "Database",
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "MS SQL", "SQLite"],
   },
   {
-    name: "Inne technologie",
-    icon: "🔧",
-    skills: ["REST API", "GraphQL", "AWS", "GIT", "Docker", "PHP", "WordPress", "WooCommerce", "ChatGPT", "Midjourney", "TensorFlow", "Builder.IO"],
+    name: "Design",
+    skills: ["Figma", "Adobe XD", "Photoshop", "Illustrator", "After Effects"],
+  },
+  {
+    name: "DevOps",
+    skills: ["Docker", "AWS", "GIT", "PHP"],
+  },
+  {
+    name: "AI & CMS",
+    skills: ["ChatGPT", "Midjourney", "TensorFlow", "WordPress", "WooCommerce", "Builder.IO"],
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0 },
-};
-
 const SkillsSection = () => {
-  return (
-    <section className="py-24 relative" id="skills">
-      {/* Background effect */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl" />
-      </div>
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
 
-      <div className="section-container relative z-10">
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.02,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const skillVariants = {
+    hidden: { opacity: 0, scale: 0.8, y: 20 },
+    visible: { 
+      opacity: 1, 
+      scale: 1, 
+      y: 0,
+      transition: {
+        type: "spring" as const,
+        stiffness: 100,
+        damping: 15,
+      },
+    },
+  };
+
+  return (
+    <section className="py-32 relative" id="skills" ref={containerRef}>
+      <div className="section-container">
+        {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="mb-20"
         >
-          <p className="font-mono text-primary text-sm mb-2">// kompetencje</p>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Technologie i <span className="text-gradient">umiejętności</span>
+          <span className="font-mono text-xs text-muted-foreground tracking-widest">
+            02 / UMIEJĘTNOŚCI
+          </span>
+          <h2 className="text-4xl md:text-6xl font-bold mt-4 tracking-tight">
+            Technologie<br />
+            <span className="text-muted-foreground">& narzędzia</span>
           </h2>
         </motion.div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {skillCategories.map((category, index) => (
+        {/* Skills categories */}
+        <div className="space-y-16">
+          {skillCategories.map((category, categoryIndex) => (
             <motion.div
-              key={index}
-              variants={itemVariants}
-              className="bg-gradient-card rounded-xl p-6 border border-border hover:border-primary/30 transition-all duration-300 group"
+              key={categoryIndex}
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span className="text-2xl">{category.icon}</span>
-                <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                  {category.name}
-                </h3>
-              </div>
-              
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, i) => (
-                  <span key={i} className="skill-badge">
+              <h3 className="text-sm font-mono text-muted-foreground mb-6 tracking-wider">
+                {category.name.toUpperCase()}
+              </h3>
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate={isInView ? "visible" : "hidden"}
+                className="flex flex-wrap gap-3"
+              >
+                {category.skills.map((skill, skillIndex) => (
+                  <motion.span
+                    key={skillIndex}
+                    variants={skillVariants}
+                    whileHover={{ 
+                      scale: 1.05,
+                      backgroundColor: "hsl(0 0% 98%)",
+                      color: "hsl(0 0% 3%)",
+                    }}
+                    className="skill-tag"
+                  >
                     {skill}
-                  </span>
+                  </motion.span>
                 ))}
-              </div>
+              </motion.div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Language badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-8 flex justify-center"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.8 }}
+          className="mt-20 pt-12 border-t border-border"
         >
-          <div className="glass rounded-full px-6 py-3 flex items-center gap-3">
-            <span className="text-lg">🌍</span>
-            <span className="text-muted-foreground">Angielski</span>
-            <span className="bg-gradient-primary text-primary-foreground text-xs font-semibold px-2 py-1 rounded-full">
-              B2
+          <div className="flex items-center gap-6">
+            <span className="text-sm font-mono text-muted-foreground tracking-wider">
+              JĘZYK
             </span>
+            <div className="flex items-center gap-4">
+              <span className="text-xl">🇬🇧</span>
+              <span className="text-foreground">Angielski</span>
+              <span className="px-3 py-1 bg-foreground text-background text-xs font-bold rounded-full">
+                B2
+              </span>
+            </div>
           </div>
         </motion.div>
       </div>

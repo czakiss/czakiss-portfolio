@@ -1,8 +1,10 @@
-import { motion } from "framer-motion";
-import { MapPin, Calendar } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { MapPin, Calendar, ArrowUpRight } from "lucide-react";
 
 interface ExperienceItem {
   title: string;
+  company: string;
   location: string;
   date: string;
   points: string[];
@@ -10,103 +12,117 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    title: "Programista Fullstack Developer",
+    title: "Fullstack Developer",
+    company: "Programista",
     location: "Warszawa",
-    date: "Maj 2023 - Obecnie",
+    date: "2023 — Obecnie",
     points: [
-      "Jako członek zespołu projektowego Agile, brałem czynny udział w tworzeniu i utrzymaniu ponad 6 stron/aplikacji internetowych w oparciu o React i Next.js",
-      "Opracowałem architekturę rozwiązania i prowadziłem zespół w 3 projektach stron/aplikacji webowych",
-      "Wspomagałem zespół rekrutacyjny jako rekruter techniczny w 2 procesach rekrutacyjnych developerów frontendowych na poziomie Mid / Senior",
+      "Tworzenie i utrzymanie 6+ aplikacji webowych w React i Next.js",
+      "Architektura rozwiązań i prowadzenie zespołu w 3 projektach",
+      "Rekrutacja techniczna developerów Mid/Senior",
     ],
   },
   {
-    title: "Młodszy Programista Fullstack Developer",
+    title: "Junior Fullstack Developer",
+    company: "Młodszy Programista",
     location: "Kraków",
-    date: "Kwiecień 2022 - Maj 2023",
+    date: "2022 — 2023",
     points: [
-      "Implementowałem system informacji geograficznej poprzez tworzenie komponentów wizardowych wykorzystując bibliotekę OpenLayers",
-      "Wdrażałem nowe funkcjonalności systemu po stronie frontendu w oparciu o React, jak i po stronie backendu w oparciu o Java, Hibernate",
+      "System GIS z wykorzystaniem OpenLayers",
+      "Frontend: React / Backend: Java, Hibernate",
     ],
   },
   {
-    title: "Staż jako Webmaster, Web Designer",
+    title: "Web Designer & Developer",
+    company: "WEBimpuls.pl",
     location: "Tarnów",
-    date: "Lipiec 2021 - Wrzesień 2021",
+    date: "2021",
     points: [
-      "Wdrażałem szablony stron internetowych dostosowując pod funkcjonalności autorskiego CMS i zachowując standardy SEO i WCAG 2.1",
-      "Implementowałem nowe funkcjonalności do systemu CMS w oparciu o Symfony",
-      "Projektowałem szablony dla stron internetowych wykorzystując Adobe XD",
+      "Szablony stron zgodne z SEO i WCAG 2.1",
+      "Rozwój CMS w Symfony",
+      "Projektowanie UI w Adobe XD",
     ],
   },
 ];
 
 const ExperienceSection = () => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+
   return (
-    <section className="py-24" id="experience">
+    <section className="py-32" id="experience" ref={containerRef}>
       <div className="section-container">
+        {/* Section header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16"
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="mb-20"
         >
-          <p className="font-mono text-primary text-sm mb-2">// doświadczenie</p>
-          <h2 className="text-3xl md:text-4xl font-bold">
-            Historia <span className="text-gradient">zawodowa</span>
+          <span className="font-mono text-xs text-muted-foreground tracking-widest">
+            01 / DOŚWIADCZENIE
+          </span>
+          <h2 className="text-4xl md:text-6xl font-bold mt-4 tracking-tight">
+            Historia<br />
+            <span className="text-muted-foreground">zawodowa</span>
           </h2>
         </motion.div>
 
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-[5px] top-2 bottom-2 w-px bg-border md:left-1/2 md:-translate-x-1/2" />
-
-          <div className="space-y-12">
-            {experiences.map((exp, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.15 }}
-                className={`relative pl-10 md:pl-0 md:w-1/2 ${
-                  index % 2 === 0 ? "md:pr-12 md:ml-0" : "md:pl-12 md:ml-auto"
-                }`}
-              >
-                {/* Timeline dot */}
-                <div className={`absolute left-0 top-2 timeline-dot md:left-auto ${
-                  index % 2 === 0 ? "md:-right-1.5" : "md:-left-1.5"
-                }`} />
-
-                {/* Card */}
-                <div className="bg-gradient-card rounded-xl p-6 border border-border hover:border-primary/30 transition-colors">
-                  <h3 className="text-xl font-semibold text-foreground mb-3">
-                    {exp.title}
-                  </h3>
-                  
-                  <div className="flex flex-wrap gap-4 text-sm text-muted-foreground mb-4">
-                    <span className="flex items-center gap-1.5">
-                      <MapPin className="w-4 h-4 text-primary" />
-                      {exp.location}
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <Calendar className="w-4 h-4 text-primary" />
-                      {exp.date}
-                    </span>
+        {/* Experience items */}
+        <div className="space-y-0">
+          {experiences.map((exp, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
+              className="group border-t border-border py-12 cursor-pointer"
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+                {/* Date & Location */}
+                <div className="lg:col-span-3 flex flex-wrap lg:flex-col gap-4 lg:gap-2">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Calendar className="w-4 h-4" />
+                    <span className="font-mono">{exp.date}</span>
                   </div>
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <MapPin className="w-4 h-4" />
+                    <span>{exp.location}</span>
+                  </div>
+                </div>
 
+                {/* Title */}
+                <div className="lg:col-span-4">
+                  <h3 className="text-2xl md:text-3xl font-semibold group-hover:text-muted-foreground transition-colors flex items-center gap-3">
+                    {exp.title}
+                    <motion.span
+                      initial={{ opacity: 0, x: -10 }}
+                      whileHover={{ opacity: 1, x: 0 }}
+                      className="hidden group-hover:inline-block"
+                    >
+                      <ArrowUpRight className="w-6 h-6" />
+                    </motion.span>
+                  </h3>
+                  <p className="text-muted-foreground mt-1">{exp.company}</p>
+                </div>
+
+                {/* Points */}
+                <div className="lg:col-span-5">
                   <ul className="space-y-2">
                     {exp.points.map((point, i) => (
-                      <li key={i} className="flex gap-3 text-sm text-muted-foreground leading-relaxed">
-                        <span className="text-primary mt-1.5">▸</span>
+                      <li 
+                        key={i} 
+                        className="text-muted-foreground text-sm leading-relaxed flex gap-3"
+                      >
+                        <span className="text-foreground/30 mt-0.5">—</span>
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
