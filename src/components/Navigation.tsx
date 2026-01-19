@@ -89,7 +89,7 @@ const Navigation = () => {
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="bg-background/90 backdrop-blur-xl rounded-full border border-border shadow-xl shadow-orange-500/10 p-2"
+          className="bg-background/90 backdrop-blur-xl rounded-[32px] border border-border shadow-xl shadow-orange-500/10 p-2"
         >
           <AnimatePresence mode="wait">
             {mobileMenuOpen ? (
