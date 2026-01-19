@@ -37,6 +37,9 @@
     --radius: 0.5rem;
 
     --highlight: 0 0% 60%;
+    
+    --orange: 24 95% 53%;
+    --orange-foreground: 0 0% 98%;
   }
 
   .dark {
@@ -69,6 +72,9 @@
     --ring: 0 0% 98%;
 
     --highlight: 0 0% 40%;
+    
+    --orange: 24 95% 53%;
+    --orange-foreground: 0 0% 98%;
   }
 }
 
