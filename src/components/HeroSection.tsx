@@ -34,6 +34,11 @@ const HeroSection = () => {
       ref={containerRef}
       className="min-h-screen flex flex-col justify-center relative overflow-hidden pt-20"
     >
+      {/* Background gradient */}
+      <div className="absolute top-1/4 left-1/4 w-[800px] h-[800px] opacity-20 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-radial from-orange-500/50 via-amber-500/20 to-transparent blur-3xl" />
+      </div>
+
       <motion.div style={{ y, opacity }} className="section-container relative z-10">
         <div className="grid lg:grid-cols-[1fr,auto] gap-12 items-center">
           <div>
@@ -44,7 +49,7 @@ const HeroSection = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-8"
             >
-              <span className="inline-block px-4 py-2 border border-border rounded-full text-sm text-muted-foreground font-mono tracking-wider">
+              <span className="inline-block px-4 py-2 bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-500/30 rounded-full text-sm text-orange-500 font-mono tracking-wider">
                 FULLSTACK DEVELOPER
               </span>
             </motion.div>
@@ -76,7 +81,7 @@ const HeroSection = () => {
                     initial="hidden"
                     animate="visible"
                     variants={letterVariants}
-                    className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none text-muted-foreground"
+                    className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-none bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 bg-clip-text text-transparent"
                   >
                     {letter}
                   </motion.span>
@@ -91,8 +96,8 @@ const HeroSection = () => {
               transition={{ duration: 0.8, delay: 1 }}
               className="max-w-xl text-muted-foreground text-lg md:text-xl leading-relaxed mb-12"
             >
-              Specjalizuję się w <span className="text-foreground">React</span> i{" "}
-              <span className="text-foreground">Node.js</span>. Tworzę nowoczesne aplikacje 
+              Specjalizuję się w <span className="text-orange-500 font-medium">React</span> i{" "}
+              <span className="text-orange-500 font-medium">Node.js</span>. Tworzę nowoczesne aplikacje 
               webowe z dbałością o każdy detal.
             </motion.p>
           </div>
@@ -105,7 +110,7 @@ const HeroSection = () => {
             className="hidden lg:block"
           >
             <div className="relative">
-              <div className="w-72 h-80 rounded-3xl overflow-hidden border-2 border-border shadow-2xl">
+              <div className="w-72 h-80 rounded-3xl overflow-hidden border-2 border-orange-500/30 shadow-2xl shadow-orange-500/20">
                 <img 
                   src={profilePhoto} 
                   alt="Kamil Rękas" 
@@ -114,12 +119,12 @@ const HeroSection = () => {
               </div>
               {/* Decorative elements */}
               <motion.div 
-                className="absolute -top-4 -right-4 w-24 h-24 border-2 border-foreground/20 rounded-2xl"
+                className="absolute -top-4 -right-4 w-24 h-24 border-2 border-orange-500/30 rounded-2xl"
                 animate={{ rotate: [0, 5, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               />
               <motion.div 
-                className="absolute -bottom-4 -left-4 w-16 h-16 bg-foreground/10 rounded-xl"
+                className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-orange-500/30 to-amber-500/30 rounded-xl"
                 animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               />
@@ -136,20 +141,20 @@ const HeroSection = () => {
         >
           <a
             href="mailto:zekse00@gmail.com"
-            className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
+            className="group flex items-center gap-3 text-muted-foreground hover:text-orange-500 transition-colors"
           >
-            <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:border-foreground transition-all">
-              <Mail className="w-4 h-4 group-hover:text-background transition-colors" />
+            <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-amber-500 group-hover:border-transparent transition-all">
+              <Mail className="w-4 h-4 group-hover:text-white transition-colors" />
             </span>
             <span className="text-sm font-mono">zekse00@gmail.com</span>
           </a>
           
           <a
             href="tel:+48792706200"
-            className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
+            className="group flex items-center gap-3 text-muted-foreground hover:text-orange-500 transition-colors"
           >
-            <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:border-foreground transition-all">
-              <Phone className="w-4 h-4 group-hover:text-background transition-colors" />
+            <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-amber-500 group-hover:border-transparent transition-all">
+              <Phone className="w-4 h-4 group-hover:text-white transition-colors" />
             </span>
             <span className="text-sm font-mono">+48 792 706 200</span>
           </a>
@@ -158,10 +163,10 @@ const HeroSection = () => {
             href="https://linkedin.com/in/rekaskamil"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 text-muted-foreground hover:text-foreground transition-colors"
+            className="group flex items-center gap-3 text-muted-foreground hover:text-orange-500 transition-colors"
           >
-            <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-foreground group-hover:border-foreground transition-all">
-              <Linkedin className="w-4 h-4 group-hover:text-background transition-colors" />
+            <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-amber-500 group-hover:border-transparent transition-all">
+              <Linkedin className="w-4 h-4 group-hover:text-white transition-colors" />
             </span>
             <span className="text-sm font-mono">LinkedIn</span>
           </a>
@@ -178,7 +183,7 @@ const HeroSection = () => {
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-2 text-muted-foreground"
+          className="flex flex-col items-center gap-2 text-orange-500"
         >
           <span className="text-xs font-mono tracking-widest">SCROLL</span>
           <ArrowDown className="w-4 h-4" />

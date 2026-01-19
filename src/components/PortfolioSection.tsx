@@ -96,23 +96,37 @@ const PortfolioSection = () => {
   );
 
   return (
-    <section id="portfolio" className="py-32 relative">
-      <div className="section-container">
+    <section id="portfolio" className="py-32 relative overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] opacity-10 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-radial from-orange-500/40 via-amber-500/20 to-transparent blur-3xl" />
+      </div>
+
+      <div className="section-container relative z-10">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-16"
+          className="mb-16 text-center"
         >
-          <span className="font-mono text-sm text-muted-foreground tracking-wider uppercase">
-            Portfolio
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mt-2 mb-6">
-            Moje projekty
+          <motion.span 
+            className="inline-block px-4 py-2 rounded-full bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-500/30 text-sm font-mono text-orange-500 mb-6"
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            PORTFOLIO
+          </motion.span>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight">
+            Moje{" "}
+            <span className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 bg-clip-text text-transparent">
+              projekty
+            </span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mt-4">
             Wybrane realizacje z ostatnich lat. Każdy projekt to unikalne wyzwanie
             i okazja do nauki nowych technologii.
           </p>
@@ -124,7 +138,7 @@ const PortfolioSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex flex-wrap gap-3 mb-12"
+          className="flex flex-wrap justify-center gap-3 mb-12"
         >
           {categories.map((category) => (
             <button
@@ -132,8 +146,8 @@ const PortfolioSection = () => {
               onClick={() => setActiveCategory(category.value)}
               className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
                 activeCategory === category.value
-                  ? "bg-foreground text-background"
-                  : "bg-muted text-muted-foreground hover:bg-accent hover:text-foreground"
+                  ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-lg shadow-orange-500/30"
+                  : "bg-muted text-muted-foreground hover:bg-orange-500/10 hover:text-orange-500"
               }`}
             >
               {category.label}
@@ -152,7 +166,8 @@ const PortfolioSection = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
                 transition={{ duration: 0.3 }}
-                className="group relative bg-card rounded-2xl overflow-hidden border border-border hover:border-foreground/20 transition-all duration-300"
+                whileHover={{ y: -5 }}
+                className="group relative bg-card rounded-2xl overflow-hidden border border-border hover:border-orange-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/10"
               >
                 {/* Image */}
                 <div className="relative aspect-[4/3] overflow-hidden">
@@ -161,7 +176,7 @@ const PortfolioSection = () => {
                     alt={project.title}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   
                   {/* Overlay links */}
                   <div className="absolute bottom-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
@@ -170,7 +185,7 @@ const PortfolioSection = () => {
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-10 h-10 rounded-full bg-foreground text-background flex items-center justify-center hover:scale-110 transition-transform"
+                        className="w-10 h-10 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg"
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>
@@ -190,7 +205,7 @@ const PortfolioSection = () => {
 
                 {/* Content */}
                 <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-2 group-hover:text-foreground transition-colors">
+                  <h3 className="text-xl font-semibold mb-2 group-hover:text-orange-500 transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
@@ -200,7 +215,7 @@ const PortfolioSection = () => {
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1 text-xs font-mono bg-muted rounded-full text-muted-foreground"
+                        className="px-3 py-1 text-xs font-mono bg-orange-500/10 text-orange-500 rounded-full"
                       >
                         {tag}
                       </span>
