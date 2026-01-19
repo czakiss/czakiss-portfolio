@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Code2, Palette, Server, TestTube, Database, Cpu, Cloud, Sparkles } from "lucide-react";
+import InteractiveCard from "@/components/ui/interactive-card.tsx";
 
 interface Skill {
   name: string;
@@ -68,7 +69,6 @@ const skillCategories: SkillCategory[] = [
       { name: "PostgreSQL", level: 85 },
       { name: "MongoDB", level: 80 },
       { name: "MySQL", level: 78 },
-      { name: "Redis", level: 65 },
     ],
   },
   {
@@ -77,7 +77,6 @@ const skillCategories: SkillCategory[] = [
     color: "from-orange-500 to-red-500",
     skills: [
       { name: "Docker", level: 80 },
-      { name: "AWS", level: 70 },
       { name: "CI/CD", level: 75 },
       { name: "Git", level: 92 },
     ],
@@ -98,8 +97,8 @@ const skillCategories: SkillCategory[] = [
     color: "from-orange-400 to-amber-600",
     skills: [
       { name: "ChatGPT/AI", level: 90 },
-      { name: "TensorFlow", level: 55 },
       { name: "WordPress", level: 80 },
+      { name: "TensorFlow", level: 25 },
     ],
   },
 ];
@@ -114,7 +113,7 @@ const SkillsSection = () => {
       <div className="absolute top-0 right-0 w-[600px] h-[600px] opacity-10 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-radial from-orange-500/40 via-amber-500/20 to-transparent blur-3xl" />
       </div>
-      
+
       <div className="section-container relative z-10">
         {/* Section header */}
         <motion.div
@@ -123,7 +122,7 @@ const SkillsSection = () => {
           transition={{ duration: 0.8 }}
           className="mb-20 text-center"
         >
-          <motion.span 
+          <motion.span
             className="inline-block px-4 py-2 rounded-full bg-gradient-to-r from-orange-500/20 to-amber-500/20 border border-orange-500/30 text-sm font-mono text-orange-500 mb-6"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
@@ -151,48 +150,54 @@ const SkillsSection = () => {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
               whileHover={{ y: -5, scale: 1.02 }}
-              className="group bg-card border border-border rounded-2xl p-6 hover:border-orange-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/10"
+              className="flex"
             >
-              {/* Category header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${category.color} flex items-center justify-center shadow-lg`}>
-                  <category.icon className="w-5 h-5 text-white" />
+              <InteractiveCard
+                  containerClassName="size-full"
+                  rounded={"xl"}
+                  className="size-full group bg-card border border-border p-6 hover:border-orange-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/10 w-full">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${category.color} flex items-center justify-center shadow-lg`}>
+                    <category.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <h3 className="font-semibold text-lg">{category.name}</h3>
                 </div>
-                <h3 className="font-semibold text-lg">{category.name}</h3>
-              </div>
 
-              {/* Skills list with progress */}
-              <div className="space-y-4">
-                {category.skills.map((skill, skillIndex) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.4, delay: 0.3 + categoryIndex * 0.1 + skillIndex * 0.05 }}
-                  >
-                    <div className="flex justify-between items-center mb-1.5">
+                {/* Skills list with progress */}
+                <div className="space-y-4">
+                  {category.skills.map((skill, skillIndex) => (
+                      <motion.div
+                          key={skill.name}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={isInView ? { opacity: 1, x: 0 } : {}}
+                          transition={{ duration: 0.4, delay: 0.3 + categoryIndex * 0.1 + skillIndex * 0.05 }}
+                      >
+                        <div className="flex justify-between items-center mb-1.5">
                       <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
                         {skill.name}
                       </span>
-                      <span className="text-xs font-mono text-orange-500">
+                          <span className="text-xs font-mono text-orange-500">
                         {skill.level}%
                       </span>
-                    </div>
-                    <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-                      <motion.div
-                        className={`h-full rounded-full bg-gradient-to-r ${category.color}`}
-                        initial={{ width: 0 }}
-                        animate={isInView ? { width: `${skill.level}%` } : {}}
-                        transition={{ 
-                          duration: 1, 
-                          delay: 0.5 + categoryIndex * 0.1 + skillIndex * 0.1,
-                          ease: "easeOut"
-                        }}
-                      />
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+                        </div>
+                        <div className="h-1.5 bg-muted rounded-full overflow-hidden">
+                          <motion.div
+                              className={`h-full rounded-full bg-gradient-to-r ${category.color}`}
+                              initial={{ width: 0 }}
+                              animate={isInView ? { width: `${skill.level}%` } : {}}
+                              transition={{
+                                duration: 1,
+                                delay: 0.5 + categoryIndex * 0.1 + skillIndex * 0.1,
+                                ease: "easeOut"
+                              }}
+                          />
+                        </div>
+                      </motion.div>
+                  ))}
+                </div>
+              </InteractiveCard>
+              {/* Category header */}
+
             </motion.div>
           ))}
         </div>
@@ -204,16 +209,18 @@ const SkillsSection = () => {
           transition={{ duration: 0.8, delay: 0.8 }}
           className="mt-16 flex flex-wrap justify-center gap-4"
         >
-          <div className="flex items-center gap-4 px-6 py-4 bg-card border border-border rounded-2xl hover:border-orange-500/50 transition-all">
-            <span className="text-2xl">🇬🇧</span>
-            <div>
-              <span className="text-foreground font-medium">Angielski</span>
-              <span className="ml-3 px-3 py-1 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold rounded-full">
+          <InteractiveCard rounded={"full"} className="flex items-center gap-4 px-6 py-4 bg-card border border-border hover:border-orange-500/50 transition-all">
+              <span className="text-2xl">🇬🇧</span>
+              <div>
+                <span className="text-foreground font-medium">Angielski</span>
+                <span className="ml-3 px-3 py-1 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-xs font-bold rounded-full">
                 B2
               </span>
-            </div>
-          </div>
-          <div className="flex items-center gap-4 px-6 py-4 bg-card border border-border rounded-2xl hover:border-orange-500/50 transition-all">
+              </div>
+          </InteractiveCard>
+
+
+          <InteractiveCard rounded={"full"} className="flex items-center gap-4 px-6 py-4 bg-card border border-border hover:border-orange-500/50 transition-all">
             <span className="text-2xl">🇵🇱</span>
             <div>
               <span className="text-foreground font-medium">Polski</span>
@@ -221,7 +228,8 @@ const SkillsSection = () => {
                 Native
               </span>
             </div>
-          </div>
+          </InteractiveCard>
+
         </motion.div>
       </div>
     </section>

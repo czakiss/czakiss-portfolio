@@ -13,13 +13,19 @@ const ThemeToggle = () => {
       animate={{ opacity: 1 }}
       transition={{ delay: 0.8 }}
     >
-      <Sun className="w-4 h-4 text-muted-foreground" />
       <Switch
         checked={theme === "dark"}
         onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
         className="data-[state=checked]:bg-foreground data-[state=unchecked]:bg-muted"
-      />
-      <Moon className="w-4 h-4 text-muted-foreground" />
+      >
+        {theme === "dark" && (
+            <Moon className="w-4 h-4 text-muted-foreground text-orange-500" />
+        )}
+        {theme === "light" && (
+            <Sun className="w-4 h-4 text-muted-foreground text-orange-500" />
+        )}
+
+      </Switch>
     </motion.div>
   );
 };

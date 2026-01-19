@@ -2,9 +2,10 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import InteractiveCard from "@/components/ui/interactive-card.tsx";
 
 const navLinks = [
-  { label: "Portfolio", href: "#portfolio" },
+  // { label: "Portfolio", href: "#portfolio" },
   { label: "Doświadczenie", href: "#experience" },
   { label: "Umiejętności", href: "#skills" },
   { label: "Kontakt", href: "#contact" },
@@ -33,7 +34,7 @@ const Navigation = () => {
       {/* Desktop Navigation - Floating Box */}
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
+        animate={{ y: 0, opacity: 1, x: '-50%' }}
         transition={{ duration: 0.8, delay: 0.5 }}
         className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden md:block"
       >
@@ -55,17 +56,19 @@ const Navigation = () => {
             <motion.button
               key={link.href}
               onClick={() => scrollToSection(link.href)}
-              className="text-sm text-muted-foreground hover:text-orange-500 hover:bg-orange-500/10 px-4 py-2 rounded-full transition-all"
+              className="text-sm text-muted-foreground hover:text-orange-500 hover:bg-orange-500/10 rounded-full transition-all"
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 + index * 0.1 }}
             >
-              {link.label}
+              <InteractiveCard rounded={"full"} className="px-4 py-2">
+                {link.label}
+              </InteractiveCard>
             </motion.button>
           ))}
 
           <div className="w-px h-6 bg-border mx-1" />
-          
+
           <ThemeToggle />
 
           {/* CTA button */}
@@ -86,7 +89,7 @@ const Navigation = () => {
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="bg-background/90 backdrop-blur-xl rounded-2xl border border-border shadow-xl shadow-orange-500/10 p-2"
+          className="bg-background/90 backdrop-blur-xl rounded-full border border-border shadow-xl shadow-orange-500/10 p-2"
         >
           <AnimatePresence mode="wait">
             {mobileMenuOpen ? (
@@ -141,8 +144,8 @@ const Navigation = () => {
                 exit={{ opacity: 0 }}
                 className="flex items-center justify-between px-2"
               >
-                <motion.a 
-                  href="#" 
+                <motion.a
+                  href="#"
                   className="font-mono text-sm font-bold tracking-tight px-3 py-2"
                   whileTap={{ scale: 0.95 }}
                 >

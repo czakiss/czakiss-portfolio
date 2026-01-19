@@ -95,7 +95,7 @@
 
 @layer components {
   .section-container {
-    @apply max-w-6xl mx-auto px-6 lg:px-8;
+    @apply max-w-6xl mx-auto px-6 lg:px-8 w-full;
   }
 
   .text-highlight {
@@ -158,8 +158,7 @@
 
   .skill-tag {
     @apply px-4 py-2 text-sm border border-border rounded-full 
-           transition-all duration-300 hover:bg-foreground hover:text-background 
-           hover:border-foreground cursor-default;
+           transition-all duration-300  cursor-default;
   }
 
   .line-clamp-2 {

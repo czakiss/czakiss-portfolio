@@ -32,7 +32,7 @@ const AnimatedBackground = () => {
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
       {/* Orange gradient orbs */}
       <motion.div
-        className="absolute w-[600px] h-[600px] rounded-full"
+        className="absolute w-[600px] h-[600px] rounded-full "
         style={{
           background: "radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%)",
           top: "-20%",
@@ -115,8 +115,8 @@ const AnimatedBackground = () => {
         className="absolute inset-0 opacity-[0.02]"
         style={{
           backgroundImage: `
-            linear-gradient(hsl(0 0% 50%) 1px, transparent 1px),
-            linear-gradient(90deg, hsl(0 0% 50%) 1px, transparent 1px)
+            linear-gradient(hsl(0 0% 75%) 1px, transparent 1px),
+            linear-gradient(90deg, hsl(0 0% 25%) 1px, transparent 1px)
           `,
           backgroundSize: '60px 60px',
         }}

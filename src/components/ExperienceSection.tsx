@@ -13,23 +13,26 @@ interface ExperienceItem {
 const experiences: ExperienceItem[] = [
   {
     title: "Fullstack Developer",
-    company: "Programista",
+    company: "NASK",
     location: "Warszawa",
     date: "2023 — Obecnie",
     points: [
-      "Tworzenie i utrzymanie 6+ aplikacji webowych w React i Next.js",
-      "Architektura rozwiązań i prowadzenie zespołu w 3 projektach",
-      "Rekrutacja techniczna developerów Mid/Senior",
-    ],
+      "Projektowanie i implementacja interfejsów użytkownika w oparciu o React/Next.js z naciskiem na wydajność, dostępność i zgodność ze standardami WCAG.",
+      "Integracja aplikacji frontendowych z usługami poprzez API (REST/GraphQL), w tym przygotowywanie warstwy komunikacji, obsługa błędów oraz zapewnienie bezpieczeństwa danych.",
+      "Współpraca z zespołami backendowymi, analitykami i UX/UI przy tworzeniu architektury rozwiązania, planowaniu sprintów oraz ustalaniu priorytetów funkcjonalności.",
+      "Utrzymanie i rozwój istniejących modułów, refaktoryzacja kodu oraz wdrażanie najlepszych praktyk w zakresie testów (unit/E2E) i CI/CD dla stabilnego procesu wdrożeń."
+    ]
   },
   {
     title: "Junior Fullstack Developer",
-    company: "Młodszy Programista",
+    company: "Comarch",
     location: "Kraków",
     date: "2022 — 2023",
     points: [
-      "System GIS z wykorzystaniem OpenLayers",
-      "Frontend: React / Backend: Java, Hibernate",
+      "Tworzenie i rozwijanie modułów systemu GIS z wykorzystaniem biblioteki OpenLayers.",
+      "Implementacja warstwy frontendowej w React, w tym map, widoków analitycznych i komponentów interfejsu.",
+      "Praca nad backendem w Javie z użyciem Hibernate – tworzenie endpointów, logiki biznesowej oraz integracji z bazą danych.",
+      "Współpraca z zespołem przy projektowaniu funkcjonalności, analizie danych przestrzennych oraz optymalizacji działania aplikacji."
     ],
   },
   {
@@ -38,10 +41,11 @@ const experiences: ExperienceItem[] = [
     location: "Tarnów",
     date: "2021",
     points: [
-      "Szablony stron zgodne z SEO i WCAG 2.1",
-      "Rozwój CMS w Symfony",
-      "Projektowanie UI w Adobe XD",
-    ],
+      "Tworzenie i wdrażanie szablonów stron internetowych zgodnych z zasadami SEO oraz wymaganiami dostępności WCAG 2.1.",
+      "Rozwój i utrzymanie autorskiego systemu CMS opartego na Symfony, w tym rozbudowa modułów i optymalizacja wydajności.",
+      "Projektowanie intuicyjnych interfejsów użytkownika w Adobe XD z uwzględnieniem zasad użyteczności i responsywności.",
+      "Przygotowanie oraz implementacja kompletnej identyfikacji wizualnej dla serwisów — od makiet po gotowe wdrożenie."
+    ]
   },
 ];
 
@@ -109,7 +113,7 @@ const ExperienceSection = () => {
                 <motion.div 
                   className="absolute left-8 md:left-1/2 -translate-x-1/2 z-10"
                   initial={{ scale: 0 }}
-                  animate={isInView ? { scale: 1 } : {}}
+                  animate={isInView ? { scale: 1, x: "-50%" } : {x: "-50%"}}
                   transition={{ duration: 0.5, delay: 0.5 + index * 0.2 }}
                 >
                   <div className="relative">
@@ -187,7 +191,7 @@ const ExperienceSection = () => {
           <motion.div 
             className="absolute left-8 md:left-1/2 -translate-x-1/2 bottom-0"
             initial={{ opacity: 0, scale: 0 }}
-            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            animate={isInView ? { opacity: 1, scale: 1, x: "-50%" } : {x: "-50%"}}
             transition={{ duration: 0.5, delay: 1.2 }}
           >
             <div className="w-3 h-3 rounded-full bg-gradient-to-br from-orange-500 to-amber-500" />
