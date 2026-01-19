@@ -144,20 +144,20 @@ const HeroSection = () => {
         >
           <a
             href="mailto:zekse00@gmail.com"
-            className="group flex items-center gap-3 text-muted-foreground hover:text-orange-500 transition-colors"
+            className="group flex items-center gap-3 text-muted-foreground hover:text-orange-500 transition-all"
           >
             <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-amber-500 group-hover:border-transparent transition-all">
-              <Mail className="w-4 h-4 group-hover:text-white transition-colors" />
+              <Mail className="w-4 h-4 group-hover:text-white transition-all" />
             </span>
             <span className="text-sm font-mono">zekse00@gmail.com</span>
           </a>
 
           <a
             href="tel:+48792706200"
-            className="group flex items-center gap-3 text-muted-foreground hover:text-orange-500 transition-colors"
+            className="group flex items-center gap-3 text-muted-foreground hover:text-orange-500 transition-all"
           >
             <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-amber-500 group-hover:border-transparent transition-all">
-              <Phone className="w-4 h-4 group-hover:text-white transition-colors" />
+              <Phone className="w-4 h-4 group-hover:text-white transition-all" />
             </span>
             <span className="text-sm font-mono">+48 792 706 200</span>
           </a>
@@ -166,10 +166,10 @@ const HeroSection = () => {
             href="https://linkedin.com/in/rekaskamil"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-3 text-muted-foreground hover:text-orange-500 transition-colors"
+            className="group flex items-center gap-3 text-muted-foreground hover:text-orange-500 transition-all"
           >
             <span className="w-10 h-10 rounded-full border border-border flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-amber-500 group-hover:border-transparent transition-all">
-              <Linkedin className="w-4 h-4 group-hover:text-white transition-colors" />
+              <Linkedin className="w-4 h-4 group-hover:text-white transition-all" />
             </span>
             <span className="text-sm font-mono">LinkedIn</span>
           </a>

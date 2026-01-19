@@ -130,8 +130,8 @@ const ExperienceSection = () => {
                 <div className={`flex-1 pl-20 md:pl-0 ${index % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"}`}>
                   <motion.div
                     whileHover={{ scale: 1.02, y: -5 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                    className="group bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-orange-500/50 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/10"
+                    transition={{ type: "spring", stiffness: 200 }}
+                    className="group bg-card border border-border rounded-2xl p-6 md:p-8 hover:border-orange-500/50 transition-colors duration-300 hover:shadow-xl hover:shadow-orange-500/10"
                   >
                     {/* Date badge */}
                     <motion.div 

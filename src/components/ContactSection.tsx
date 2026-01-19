@@ -139,22 +139,22 @@ const ContactSection = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                className="group flex items-center justify-between py-6 border-b border-border hover:border-orange-500/50 transition-colors"
+                className="group flex items-center justify-between py-6 border-b border-border hover:border-orange-500/50 transition-all"
               >
                 <div className="flex items-center gap-4">
                   <span className="w-12 h-12 rounded-full border border-border flex items-center justify-center group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-amber-500 group-hover:border-transparent transition-all">
-                    <link.icon className="w-5 h-5 text-muted-foreground group-hover:text-white transition-colors" />
+                    <link.icon className="w-5 h-5 text-muted-foreground group-hover:text-white transition-all" />
                   </span>
                   <div>
                     <p className="text-xs text-muted-foreground font-mono tracking-wider mb-1">
                       {link.label.toUpperCase()}
                     </p>
-                    <p className="text-foreground group-hover:text-orange-500 transition-colors">
+                    <p className="text-foreground group-hover:text-orange-500 transition-all">
                       {link.value}
                     </p>
                   </div>
                 </div>
-                <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-orange-500 transition-colors transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-orange-500 transition-all transform group-hover:translate-x-1 group-hover:-translate-y-1" />
               </motion.a>
             ))}
           </motion.div>
