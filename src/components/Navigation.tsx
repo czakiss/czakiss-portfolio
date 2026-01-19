@@ -33,7 +33,7 @@ const Navigation = () => {
     <>
       {/* Desktop Navigation - Floating Box */}
       <motion.nav
-        initial={{ y: -100, opacity: 0 }}
+        initial={{ y: -100, opacity: 0, x: '-50%' }}
         animate={{ y: 0, opacity: 1, x: '-50%' }}
         transition={{ duration: 0.8, delay: 0.5 }}
         className="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden md:block"
