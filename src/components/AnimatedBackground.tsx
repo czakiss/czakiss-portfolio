@@ -15,7 +15,7 @@ const AnimatedBackground = () => {
 
   useEffect(() => {
     const newParticles: Particle[] = [];
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < 30; i++) {
       newParticles.push({
         id: i,
         x: Math.random() * 100,
@@ -30,11 +30,11 @@ const AnimatedBackground = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-      {/* Gradient orbs */}
+      {/* Orange gradient orbs */}
       <motion.div
         className="absolute w-[600px] h-[600px] rounded-full"
         style={{
-          background: "radial-gradient(circle, hsl(0 0% 15% / 0.4) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%)",
           top: "-20%",
           right: "-10%",
         }}
@@ -52,7 +52,7 @@ const AnimatedBackground = () => {
       <motion.div
         className="absolute w-[500px] h-[500px] rounded-full"
         style={{
-          background: "radial-gradient(circle, hsl(0 0% 12% / 0.3) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(251, 146, 60, 0.12) 0%, transparent 70%)",
           bottom: "10%",
           left: "-10%",
         }}
@@ -67,11 +67,30 @@ const AnimatedBackground = () => {
         }}
       />
 
-      {/* Floating particles */}
+      <motion.div
+        className="absolute w-[400px] h-[400px] rounded-full"
+        style={{
+          background: "radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%)",
+          top: "40%",
+          left: "30%",
+        }}
+        animate={{
+          scale: [1, 1.3, 1],
+          x: [0, 50, 0],
+          y: [0, -30, 0],
+        }}
+        transition={{
+          duration: 15,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Floating orange particles */}
       {particles.map((particle) => (
         <motion.div
           key={particle.id}
-          className="absolute rounded-full bg-foreground/10"
+          className="absolute rounded-full bg-orange-500/20"
           style={{
             width: particle.size,
             height: particle.size,
@@ -80,7 +99,7 @@ const AnimatedBackground = () => {
           }}
           animate={{
             y: [0, -30, 0],
-            opacity: [0.1, 0.3, 0.1],
+            opacity: [0.1, 0.4, 0.1],
           }}
           transition={{
             duration: particle.duration,
