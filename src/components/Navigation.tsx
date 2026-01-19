@@ -25,8 +25,8 @@ const Navigation = () => {
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id.replace("#", ""));
-    element?.scrollIntoView({ behavior: "smooth" });
-    setMobileMenuOpen(false);
+    setMobileMenuOpen(false)
+    setTimeout(() => element?.scrollIntoView({ behavior: "smooth" }), 0);
   };
 
   return (
