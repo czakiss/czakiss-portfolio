@@ -148,7 +148,7 @@ const ExperienceSection = () => {
                     <h3 className="text-xl md:text-2xl font-bold mb-2 group-hover:text-orange-500 transition-colors">
                       {exp.title}
                     </h3>
-                    <div className={`flex items-center gap-4 text-muted-foreground mb-4 ${
+                    <div className={`flex flex-wrap items-center gap-4 text-muted-foreground mb-4 ${
                       index % 2 === 0 ? "md:justify-end" : ""
                     }`}>
                       <span className="flex items-center gap-1.5">

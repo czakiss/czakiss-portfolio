@@ -51,7 +51,7 @@ const HeroSection = () => {
               className="mb-8"
             >
                 <InteractiveCard rounded={"full"}>
-                      <span className="inline-block px-4 py-2 text-sm text-muted-foreground font-mono tracking-wider uppercase">
+                      <span className="inline-block px-4 py-2 text-sm text-neutral-300 font-mono tracking-wider uppercase">
             Fullstack Developer
             </span>
                 </InteractiveCard>
