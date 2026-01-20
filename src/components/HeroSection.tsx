@@ -1,7 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, Mail, Phone, Linkedin } from "lucide-react";
 import { useRef } from "react";
-import profilePhoto from "@/assets/profile-photo.jpg";
 import InteractiveCard from "@/components/ui/interactive-card.tsx";
 
 const HeroSection = () => {
